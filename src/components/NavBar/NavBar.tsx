@@ -1,29 +1,60 @@
-import { NavLink, Route, Routes } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
+import { CircleUser, MapPin} from 'lucide-react';
 import classes from './NavBar.module.scss';
-import App from '../../App';
-
-const navLinkStyle = ({ isActive }: { isActive: boolean }) => ({
-  color: isActive ? '#007bff' : '#333',
-  textDecoration: isActive ? 'none' : 'underline',
-  fontWeight: isActive ? 'bold' : 'normal',
-  padding: '5px 10px'
-})
+import { Button as MotionButton } from '../MotionButton/MotionButton';
+// import logo from '../../assets/logo.png'
 
 export const NavBar = () => {
   return (
-    <div className={classes.container}>
-      <img>
-        <NavLink to={'/'} style={navLinkStyle}>Home</NavLink>
-      </img>
-      <nav>
-        <NavLink to={'/'} style={navLinkStyle}>Home</NavLink>
-        {/* <NavLink to={'/listings'} style={navLinkStyle}>Listings</NavLink> */}
-      </nav>
+    <nav className={classes.container}>
+      <div className={classes.nav}>
+        <MotionButton isLink>
+          <NavLink to={'/home'} className={classes.nav__LogoLink}>
+            {/* <img src={logo} alt='logo' className={classes.logo} /> */}
+            MRKVZ
+          </NavLink>
+        </MotionButton>
+      </div>
 
-      <Routes>
-        <Route path="/" element={<App />} />
-        {/* Add more routes here as needed */}
-      </Routes>
-    </div>
+      <div className={classes.nav}>
+        <MotionButton isLink>
+          <NavLink to={'/home'} className={classes.nav__TextLink}>
+            Home
+          </NavLink>
+        </MotionButton>
+
+        <MotionButton isLink>
+          <NavLink to={'/listings'} className={classes.nav__TextLink}>
+            Listings
+          </NavLink>
+        </MotionButton>
+
+        <MotionButton isLink>
+          <NavLink to={'/sell'} className={classes.nav__TextLink}>
+            Sell
+          </NavLink>
+        </MotionButton>
+
+        <MotionButton isLink>
+          <NavLink to={'/agents'} className={classes.nav__TextLink}>
+            Agents
+          </NavLink>
+        </MotionButton>
+      </div>
+
+      <div className={classes.nav}>
+        <MotionButton isLink>
+          <NavLink to={'/maps'} className={classes.nav__IconLink}>
+            <MapPin />
+          </NavLink>
+        </MotionButton>
+
+        <MotionButton isLink>
+          <NavLink to={'/login'} className={classes.nav__IconLink}>
+            <CircleUser />
+          </NavLink>
+        </MotionButton>
+      </div>
+    </nav>
   )
 }
